@@ -9,9 +9,9 @@ const String _playStoreUrl =
     'https://play.google.com/store/apps/details?id=com.prajwalmreddy.kannada_disco&hl=en-IN';
 
 /// The numeric Apple ID from App Store Connect (App Information > Apple ID).
-/// Leave empty until the app exists there; the Feedback item is hidden on iOS
-/// until then, because App Review rejects links to other app stores.
-const String appStoreId = '';
+/// If it's empty, the Feedback item is hidden on iOS, because App Review
+/// rejects links to other app stores.
+const String appStoreId = '6448619407';
 
 /// Where Feedback sends people to leave a review, or null if there is nowhere.
 String? feedbackUrl(TargetPlatform platform) => switch (platform) {

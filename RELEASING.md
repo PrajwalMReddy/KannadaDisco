@@ -3,7 +3,7 @@
 | | Android | iOS |
 |---|---|---|
 | App ID | `com.prajwalmreddy.kannada_disco` | `com.prajwalmreddy.kannadaDisco` |
-| Store | Google Play (live since 2023) | App Store (not published yet) |
+| Store | Google Play (live since 2023) | App Store (live since 2023, team "Madhusudhan Reddy S S") |
 | Built on | this PC | Codemagic (cloud Mac) |
 
 Store text, the privacy policy link and screenshots are in
@@ -95,20 +95,18 @@ have a free monthly allowance, so you can do everything from Windows.
 
 ### One-time setup
 
-1. **Apple Developer Program**: enrol at https://developer.apple.com/programs/enroll/
-   as an individual ($99 a year).
-2. **Bundle ID**: developer.apple.com → Certificates, Identifiers & Profiles →
-   Identifiers → **+** → App IDs → App. Bundle ID (explicit):
-   `com.prajwalmreddy.kannadaDisco`. No extra capabilities are needed;
-   local notifications work without the Push Notifications capability.
-3. **The app record**: App Store Connect → Apps → **+** → New App. Platform
-   iOS, name KannadaDisco, primary language English (U.S.), the bundle ID
-   above, SKU `kannadadisco`.
-4. **API key for Codemagic**: App Store Connect → Users and Access →
+The Apple Developer account, the bundle ID `com.prajwalmreddy.kannadaDisco`
+and the App Store record already exist (the app has been live since 2023, on
+the "Madhusudhan Reddy S S" team). Everything below is made under that team,
+and the steps in App Store Connect need its Account Holder or an Admin.
+The 2023 builds weren't made from this repo's CI, so Codemagic needs setting
+up once:
+
+1. **API key for Codemagic**: App Store Connect → Users and Access →
    Integrations → App Store Connect API → **+**. Name it Codemagic, with
    access **App Manager**. Download the `.p8` file (you can only download it
    once) and note the Issuer ID and Key ID.
-5. **Codemagic**: sign in at https://codemagic.io with GitHub and add the
+2. **Codemagic**: sign in at https://codemagic.io with GitHub and add the
    KannadaDisco repository.
    - Team settings → Integrations → Developer Portal → **Connect**. Name the
      key `KannadaDisco`, which must match `codemagic.yaml`, and enter the
@@ -133,13 +131,16 @@ Then in App Store Connect:
      silent, that needs fixing before release.
    - the daily reminder notification arrives
    - the rhyme videos play
-2. **App Store tab**: fill in the listing from `docs/store-listing.md`.
-3. **Screenshots**: Apple needs at least one set for 6.9" iPhones
-   (1320 × 2868 or 1290 × 2796). Take them on an iPhone with the TestFlight
-   build; the Android screenshots show Android's status bar and would be
-   rejected.
-4. **App Privacy**: Data Not Collected. **Age rating**: 4+.
-5. **Add for Review → Submit**. First reviews usually take a day or two.
+2. **New version**: Distribution tab → **+** next to iOS App, and enter the
+   version name from `pubspec.yaml`. It must be higher than the live one.
+3. **Build and text**: pick the TestFlight build and paste "What's new"
+   from `docs/store-listing.md`. The rest of the listing carries over from
+   the live version; check it still reads right.
+4. **Screenshots**: replace them if the app looks different. Apple needs
+   6.9" iPhone sizes (1320 × 2868 or 1290 × 2796); take them on an iPhone
+   with the TestFlight build, since Android screenshots would be rejected.
+5. **App Privacy**: Data Not Collected. **Age rating**: 4+.
+6. **Add for Review → Submit**. Reviews usually take a day or two.
 
-When it's live, set `appStoreId` in `lib/element/side_bar.dart` to the app's
-Apple ID (App Information → Apple ID) so Feedback appears on iOS.
+`appStoreId` in `lib/element/side_bar.dart` must be the app's Apple ID
+(App Information → Apple ID) for Feedback to appear on iOS.
