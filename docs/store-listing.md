@@ -44,10 +44,8 @@ Picture vocabulary and Kannada rhymes with videos for young learners.
 No accounts, no ads and no tracking.
 
 **What's new** [500]:
-• 20 new course lessons
-• Choose when your daily Word of the Day reminder arrives
-• Word of the Day now changes reliably every day
-• Spelling fixes and smoother performance
+• A redesigned, cleaner look throughout the app
+• Fixes for major bugs, plus smoother performance
 
 **Category**: Education
 **Tags**: Language learning
